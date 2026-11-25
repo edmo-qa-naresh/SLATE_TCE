@@ -36,6 +36,7 @@ export class SlateReaderPage {
     }
 
     async openTransferCreditEvaluator(): Promise<void> {
+        await this.transferCreditEvaluatorButton.waitFor({ state: 'visible' });
         await expect(this.transferCreditEvaluatorButton).toBeVisible();
         await this.transferCreditEvaluatorButton.click();
         console.info('[Slate] Opened Transfer Credit Evaluator.');
@@ -79,6 +80,9 @@ export class SlateReaderPage {
 
     async initiateTce(): Promise<string> {
         console.info('[Slate] Initiating Transfer Credit Evaluation.');
+        console.info('[Slate] Waiting 1 minute before clicking Initiate.');
+        await this.page.waitForTimeout(60_000);
+
         const processResponsePromise = this.page.waitForResponse((response) => {
             const responseUrl = new URL(response.url());
             return response.request().method() === 'GET'
